@@ -11,7 +11,7 @@ export default function StructuredData() {
         url: siteUrl,
         description:
           "DeskRakshak provides business IT support, desktop and laptop troubleshooting, network management, cybersecurity, data backup and IT AMC services in Thane, Mumbai and Navi Mumbai.",
-        email: "contact@adarshinfo.in",
+        email: "support.deskrakshak@gmail.com",
         telephone: "+91-77000-82302",
         areaServed: [
           { "@type": "City", name: "Thane" },
