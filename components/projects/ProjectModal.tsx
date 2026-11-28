@@ -1,7 +1,6 @@
 "use client";
 
-import { X, ExternalLink } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { X, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "./projects";
@@ -11,10 +10,7 @@ interface Props {
   onClose: () => void;
 }
 
-export default function ProjectModal({
-  project,
-  onClose,
-}: Props) {
+export default function ProjectModal({ project, onClose }: Props) {
   return (
     <AnimatePresence>
       {project && (
@@ -26,79 +22,48 @@ export default function ProjectModal({
           onClick={onClose}
         >
           <motion.div
-            initial={{
-              scale: 0.9,
-              opacity: 0,
-            }}
-            animate={{
-              scale: 1,
-              opacity: 1,
-            }}
-            exit={{
-              scale: 0.9,
-              opacity: 0,
-            }}
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-cyan-500/20 bg-slate-950"
           >
             <button
+              type="button"
               onClick={onClose}
-              className="absolute right-5 top-5 z-20 rounded-full bg-slate-900 p-2 transition hover:bg-red-500"
+              aria-label="Close service details"
+              className="absolute right-5 top-5 z-20 rounded-full bg-slate-900 p-2 text-white transition hover:bg-red-500"
             >
               <X size={20} />
             </button>
 
-            <div className="relative h-80 w-full">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                className="object-cover"
-              />
-            </div>
+            {project.image ? (
+              <div className="relative h-64 w-full">
+                <Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 1024px" className="object-cover" />
+              </div>
+            ) : (
+              <div className="h-3 bg-gradient-to-r from-cyan-500 to-blue-500" />
+            )}
 
             <div className="p-8">
-              <h2 className="text-4xl font-bold text-white">
-                {project.title}
-              </h2>
-
-              <p className="mt-6 leading-8 text-slate-300">
-                {project.description}
-              </p>
+              <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">DeskRakshak Service</p>
+              <h2 className="mt-3 text-3xl font-bold text-white md:text-4xl">{project.title}</h2>
+              <p className="mt-6 leading-8 text-slate-300">{project.description}</p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300"
-                  >
-                    {tech}
-                  </span>
+                  <span key={tech} className="rounded-full bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">{tech}</span>
                 ))}
               </div>
 
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-black transition hover:bg-cyan-400"
-                >
-                  <ExternalLink size={18} />
-                  Live Demo
-                </a>
-
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-xl border border-slate-700 px-6 py-3 transition hover:border-cyan-400"
-                >
-                  <FaGithub size={18} />
-                  GitHub
-                </a>
-              </div>
+              <a
+                href="#contact"
+                onClick={onClose}
+                className="mt-10 inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-black transition hover:bg-cyan-400"
+              >
+                Enquire About This Service <ArrowRight size={18} />
+              </a>
             </div>
           </motion.div>
         </motion.div>
