@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 
+const siteUrl = "https://www.adarshinfo.in";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://www.adarshinfo.in",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
+      url: siteUrl,
+      changeFrequency: "weekly",
       priority: 1,
     },
   ];

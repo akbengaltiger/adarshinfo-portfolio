@@ -13,50 +13,49 @@ const inter = Inter({
   display: "swap",
 });
 
+const siteUrl = "https://www.adarshinfo.in";
+const siteTitle = "DeskRakshak | Business IT Support, Networking & Cybersecurity";
+const siteDescription =
+  "DeskRakshak provides business IT support, desktop and laptop troubleshooting, network management, cybersecurity, data backup and IT AMC services in Thane, Mumbai and Navi Mumbai.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.adarshinfo.in"),
+  metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Adarsh Kumar Singh | IT Team Leader | System Administrator",
-    template: "%s | Adarsh Kumar Singh",
+    default: siteTitle,
+    template: "%s | DeskRakshak",
   },
 
-  description:
-    "Official portfolio of Adarsh Kumar Singh - IT Team Leader, System Administrator, Infrastructure Engineer and Full Stack Developer specializing in Windows Server, Active Directory, Networking, Virtualization, Automation and Enterprise IT Solutions.",
+  description: siteDescription,
 
   keywords: [
-    "Adarsh Kumar Singh",
-    "IT Team Leader",
-    "System Administrator",
-    "Infrastructure Engineer",
-    "Desktop Support",
-    "Windows Server",
-    "Active Directory",
-    "Networking",
-    "VMware",
-    "Virtualization",
-    "Docker",
-    "Linux",
-    "Ubuntu",
-    "Next.js",
-    "React",
-    "Portfolio",
+    "DeskRakshak",
+    "business IT support",
+    "IT support Thane",
+    "IT support Mumbai",
+    "IT support Navi Mumbai",
+    "desktop support",
+    "laptop repair and troubleshooting",
+    "network management",
+    "cybersecurity services",
+    "IT AMC",
+    "annual maintenance contract",
+    "server management",
+    "data backup solutions",
+    "business IT services",
   ],
 
   authors: [
     {
-      name: "Adarsh Kumar Singh",
-      url: "https://www.adarshinfo.in",
+      name: "DeskRakshak",
+      url: siteUrl,
     },
   ],
 
-  creator: "Adarsh Kumar Singh",
-
-  publisher: "Adarsh Kumar Singh",
-
-  applicationName: "Adarsh Portfolio",
-
-  category: "Technology",
+  creator: "DeskRakshak",
+  publisher: "DeskRakshak",
+  applicationName: "DeskRakshak",
+  category: "Business Services",
 
   robots: {
     index: true,
@@ -72,45 +71,30 @@ export const metadata: Metadata = {
   },
 
   alternates: {
-    canonical: "https://www.adarshinfo.in",
+    canonical: siteUrl,
   },
 
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://www.adarshinfo.in",
-    siteName: "Adarsh Kumar Singh Portfolio",
-
-    title: "Adarsh Kumar Singh | IT Team Leader | System Administrator",
-
-    description:
-      "Explore the professional portfolio of Adarsh Kumar Singh featuring Enterprise Infrastructure, Windows Server, Active Directory, Networking, Automation and Full Stack Development.",
-
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Adarsh Kumar Singh Portfolio",
-      },
-    ],
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "DeskRakshak",
+    title: siteTitle,
+    description: siteDescription,
+    // Social preview image will be added after a verified 1200x630 brand asset is available.
   },
 
   twitter: {
     card: "summary_large_image",
-
-    title: "Adarsh Kumar Singh Portfolio",
-
-    description:
-      "IT Team Leader | Infrastructure Engineer | System Administrator | Full Stack Developer",
-
-    images: ["/og-image.jpg"],
+    title: siteTitle,
+    description: siteDescription,
+    // Add a verified social preview image when available.
   },
 
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
   },
 
   manifest: "/manifest.json",
@@ -122,27 +106,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
-      <body
-        className={`${inter.className} bg-slate-950 text-white antialiased`}
-      >
-        {/* Skip Navigation */}
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.className} bg-slate-950 text-white antialiased`}>
         <SkipToContent />
-
-        {/* SEO Structured Data */}
         <StructuredData />
-
-        {/* Smooth Scroll */}
         <SmoothScroll />
-
-        {/* Website */}
         <main id="main-content">
-          <LoaderProvider>
-            {children}
-          </LoaderProvider>
+          <LoaderProvider>{children}</LoaderProvider>
         </main>
       </body>
     </html>
