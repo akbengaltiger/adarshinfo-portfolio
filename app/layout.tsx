@@ -81,27 +81,20 @@ export const metadata: Metadata = {
     siteName: "DeskRakshak",
     title: siteTitle,
     description: siteDescription,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "DeskRakshak - Your Business IT, Protected.",
-      },
-    ],
+    // Social preview image will be added after a verified 1200x630 brand asset is available.
   },
 
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.jpg"],
+    // Add a verified social preview image when available.
   },
 
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
   },
 
   manifest: "/manifest.json",
