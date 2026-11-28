@@ -7,7 +7,7 @@ import { projects, Project } from "./projects/projects";
 import ProjectCard from "./projects/ProjectCard";
 import ProjectModal from "./projects/ProjectModal";
 
-export default function Projects() {
+export default function Our Solutions() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
@@ -36,10 +36,10 @@ export default function Projects() {
               id="projects-heading"
               className="mt-6 text-4xl font-black text-white md:text-5xl"
             >
-              My
+              Business
               <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 {" "}
-                Latest Work
+                IT Services
               </span>
             </h2>
 
