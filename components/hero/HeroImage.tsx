@@ -14,7 +14,7 @@ export default function HeroImage() {
         className="absolute h-[350px] w-[350px] rounded-full border border-cyan-500/20" />
       <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         className="relative overflow-hidden rounded-full border-4 border-cyan-400 shadow-[0_0_80px_rgba(6,182,212,.45)]">
-        <Image src="/images/profile.png" alt="DeskRakshak business IT support team representative" width={320} height={320}
+        <Image src="/images/logo.png" alt="DeskRakshak - Your Business IT, Protected." width={320} height={320}
           priority quality={95} sizes="(max-width:768px) 260px,320px"
           className="h-[260px] w-[260px] rounded-full object-cover transition-transform duration-500 hover:scale-105 md:h-[320px] md:w-[320px]" />
       </motion.div>
