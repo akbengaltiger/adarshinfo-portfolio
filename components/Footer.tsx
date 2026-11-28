@@ -68,7 +68,7 @@ export default function Footer() {
           <div>
             <h3 className="mb-6 text-xl font-semibold text-white">Contact DeskRakshak</h3>
             <div className="space-y-4">
-              <a href="mailto:contact@adarshinfo.in" className="flex items-center gap-3 text-slate-400 transition hover:text-cyan-400"><Mail size={18} />contact@adarshinfo.in</a>
+              <a href="mailto:support.deskrakshak@gmail.com" className="flex items-center gap-3 text-slate-400 transition hover:text-cyan-400"><Mail size={18} />support.deskrakshak@gmail.com</a>
               <a href="https://www.adarshinfo.in" className="flex items-center gap-3 text-slate-400 transition hover:text-cyan-400"><Globe size={18} />www.adarshinfo.in</a>
               <a href="tel:+917700082302" className="flex items-center gap-3 text-slate-400 transition hover:text-cyan-400"><Phone size={18} />+91 77000 82302</a>
               <div className="flex items-center gap-3 text-slate-400"><MapPin size={18} />Thane, Maharashtra, India</div>
